@@ -19,7 +19,7 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 ## Authentication (Par Plus)
 
 1. Remote MCP and private agent tokens (`par_agt_*`) are included on **Par Plus** ($4/month or $36/year, covering everyone in every group the subscriber owns).
-2. Ask the user to sign in at `https://usepar.app/signup` (or `https://usepar.app/login`), open **Settings → AI & assistants → Bring your AI agent (MCP & Siri)**, and click **Create key** (select **Can view & add expenses**).
+2. Ask the user to sign in at `https://usepar.app/signup` (or `https://usepar.app/login`), open **Settings → AI & assistants → Bring your AI agent (MCP & Siri)**, and click **Create access key** (select **Can view & add expenses**).
 3. Send the token on every MCP or REST request as:
    `Authorization: Bearer par_agt_...`
 4. Never print, echo, or commit `par_agt_*` tokens.
