@@ -12,7 +12,7 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 - **Remote MCP Server (Streamable HTTP JSON-RPC 2.0):** `https://usepar.app/mcp`
 - **Official MCP Registry:** `app.usepar/par`
 - **Simple Expense Webhook:** `POST https://usepar.app/api/agent/ingest`
-- **Natural-Language Quick-Log:** `POST https://usepar.app/api/ai/quick-log` (body: `{"text": "Dinner 64 paid by Alex"}`)
+- **Natural-Language Quick-Log:** `POST https://usepar.app/api/ai/quick-log` (body: `{"text": "Dinner 64 paid by Alex"}` or `{"text": "Target refund $18.50"}`)
 - **Full Onboarding Prompt:** `https://usepar.app/prompt.md`
 - **Create Agent Token:** `https://usepar.app/dashboard/settings?tab=ai#settings-agents`
 
@@ -39,7 +39,7 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 }
 ```
 
-## Available MCP Tools (`POST https://usepar.app/mcp`, 16 tools — v1.3.1)
+## Available MCP Tools (`POST https://usepar.app/mcp`, 16 tools — v1.3.2)
 
 ### Read Tools (8)
 - `par_list_groups` — List all Par groups this account belongs to (IDs, names, currencies, plans, and default group).
@@ -57,7 +57,7 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 - `par_create_bucket` — Create a Trip, Project, Tax Year, or General folder (`trip`, `project`, `tax`, `general`) with target budget and currency.
 - `par_add_recurring_bill` — Schedule monthly, biweekly, quarterly, or annual bills (fixed auto-post or variable prompt).
 - `par_log_expense` — Log a shared expense or refund (`entryType: "refund"`, optional `parentExpenseId`; supports `paidBy: "joint"` and optional `splitBps`).
-- `par_import_expenses_batch` — Bulk-import up to 50 expenses in one call (ideal for Splitwise CSV migration).
+- `par_import_expenses_batch` — Bulk-import up to 50 expenses or refunds (`entryType: "expense" | "refund"`) in one call (ideal for Splitwise CSV or credit card statement migration).
 - `par_create_quick_split` — Launch a live shareable `usepar.app/r/<token>` Quick Split check from itemized dishes, tax, tip, and optional diners (uses public payment rails only; Zelle & Apple Cash stay private).
 - `par_initiate_settlement` — Create a `pending` 2-step settlement draft across Venmo, Cash App, PayPal, Zelle, Apple Cash, Wise, or Bank/ACH (recipient must still confirm received in Par).
 
