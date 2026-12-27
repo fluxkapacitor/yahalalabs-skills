@@ -39,13 +39,13 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 }
 ```
 
-## Available MCP Tools (`POST https://usepar.app/mcp`, 16 tools — v1.3.0)
+## Available MCP Tools (`POST https://usepar.app/mcp`, 16 tools — v1.3.1)
 
 ### Read Tools (8)
 - `par_list_groups` — List all Par groups this account belongs to (IDs, names, currencies, plans, and default group).
 - `par_get_balance` — Check net balances, minimum-transfer settlement list, and pending 2-step settlements.
-- `par_search_expenses` — Filter expenses by keyword, date range (`dateFrom`, `dateTo`), category, or tax flag.
-- `par_get_budgets` — Inspect monthly category budgets and project / tax-year totals.
+- `par_search_expenses` — Filter expenses and refunds by keyword, date range (`dateFrom`, `dateTo`), category, `entryType` (`expense` or `refund`), or tax flag (totals net refunds).
+- `par_get_budgets` — Inspect monthly category budgets (net of refunds) and project / tax-year totals.
 - `par_get_tax_summary` — Inspect tax-year deductible totals, linked vs. missing receipt counts & items (plus category & member-share CPA rollups on Plus-covered groups).
 - `par_search_receipts` — Full-text search across the group's Receipts & Invoices Vault (filename, merchant, notes, OCR text, tax year) returning metadata and linked expenses.
 - `par_list_quick_splits` — List active (or past) one-off Quick Split dinner tabs, totals, diner claims, and payment progress.
@@ -54,9 +54,9 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 ### Write Tools (8)
 - `par_add_member` — Add a spouse, roommate, or trip friend by name/email/Venmo handle—or send a targeted 1-tap invite by exact Par `@handle`—and return their invite link.
 - `par_upsert_category` — Create a category or set monthly budget caps and custom split percentages (e.g. `{"Alex": 60, "Sam": 40}`).
-- `par_create_bucket` — Create a Project, Trip, Event, or Tax Year bucket with target budget and currency.
+- `par_create_bucket` — Create a Trip, Project, Tax Year, or General folder (`trip`, `project`, `tax`, `general`) with target budget and currency.
 - `par_add_recurring_bill` — Schedule monthly, biweekly, quarterly, or annual bills (fixed auto-post or variable prompt).
-- `par_log_expense` — Log a shared expense (supports `paidBy: "joint"` and optional `splitBps`).
+- `par_log_expense` — Log a shared expense or refund (`entryType: "refund"`, optional `parentExpenseId`; supports `paidBy: "joint"` and optional `splitBps`).
 - `par_import_expenses_batch` — Bulk-import up to 50 expenses in one call (ideal for Splitwise CSV migration).
 - `par_create_quick_split` — Launch a live shareable `usepar.app/r/<token>` Quick Split check from itemized dishes, tax, tip, and optional diners (uses public payment rails only; Zelle & Apple Cash stay private).
 - `par_initiate_settlement` — Create a `pending` 2-step settlement draft across Venmo, Cash App, PayPal, Zelle, Apple Cash, Wise, or Bank/ACH (recipient must still confirm received in Par).
