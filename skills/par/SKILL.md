@@ -24,7 +24,7 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
    `Authorization: Bearer par_agt_...`
 4. Never print, echo, or commit `par_agt_*` tokens.
 
-### Sample `mcp.json` (Claude Code, Cursor, Windsurf, Antigravity)
+### Sample `mcp.json` (Claude, Muse Code, Cursor, Windsurf, Antigravity & any MCP client)
 
 ```json
 {
