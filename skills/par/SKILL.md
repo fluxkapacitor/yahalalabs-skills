@@ -18,7 +18,7 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 
 ## Authentication (Par Plus)
 
-1. Remote MCP and private agent tokens (`par_agt_*`) are included on **Par Plus** ($4/month or $36/year, covering everyone in every group the subscriber owns).
+1. Remote MCP, private agent tokens (`par_agt_*`), BYOK, and the Personal Email Receipt Inbox are included on **Par Plus** ($4/month or $36/year) for the subscribing account (while shared AI capture quota, 2 GB vault, Monthly Close, and Tax-Year CPA Packets cover everyone in every group the subscriber owns).
 2. Ask the user to sign in at `https://usepar.app/signup` (or `https://usepar.app/login`), open **Settings → AI & assistants → Bring your AI agent (MCP & Siri)**, and click **Create access key** (select **Can view & add expenses**).
 3. Send the token on every MCP or REST request as:
    `Authorization: Bearer par_agt_...`
@@ -39,11 +39,11 @@ description: Manage shared expenses, Quick Splits, Pay Cards, monthly budgets, r
 }
 ```
 
-## Available MCP Tools (`POST https://usepar.app/mcp`, 16 tools — v1.3.2)
+## Available MCP Tools (`POST https://usepar.app/mcp`, 16 tools — v1.3.4)
 
 ### Read Tools (8)
-- `par_list_groups` — List all Par groups this account belongs to (IDs, names, currencies, plans, and default group).
-- `par_get_balance` — Check net balances, minimum-transfer settlement list, and pending 2-step settlements.
+- `par_list_groups` — List all Par groups this account belongs to (IDs, names, currencies, plans, saved split presets, and default group).
+- `par_get_balance` — Check net balances, minimum-transfer settlement list, pending 2-step settlements, and saved split presets for the active group.
 - `par_search_expenses` — Filter expenses and refunds by keyword, date range (`dateFrom`, `dateTo`), category, `entryType` (`expense` or `refund`), or tax flag (totals net refunds).
 - `par_get_budgets` — Inspect monthly category budgets (net of refunds) and project / tax-year totals.
 - `par_get_tax_summary` — Inspect tax-year deductible totals, linked vs. missing receipt counts & items (plus category & member-share CPA rollups on Plus-covered groups).
