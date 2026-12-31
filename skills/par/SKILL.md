@@ -39,13 +39,13 @@ description: Manage shared expenses, receipt filing, Quick Splits, Pay Cards, mo
 }
 ```
 
-## Available MCP Tools (`POST https://usepar.app/mcp`, 22 tools — v1.4.0)
+## Available MCP Tools (`POST https://usepar.app/mcp`, 22 tools — v1.4.1)
 
 All 22 tools publish MCP `2025-06-18` `annotations` (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
 ### Read Tools (9)
 - `par_list_groups` — List all Par groups this account belongs to (IDs, names, currencies, plans, saved split presets, and default group).
-- `par_get_balance` — Check net balances, minimum-transfer settlement list, pending 2-step settlements, members, and saved split presets for the active group.
+- `par_get_balance` — Check live net balances, remaining minimum-transfer settlement list (after pending payments), confirmed-only transfers, pending 2-step settlements awaiting confirmation, members, and saved split presets for the active group.
 - `par_search_expenses` — Filter expenses and refunds by keyword, date range (`dateFrom`, `dateTo`), category, folder (`bucketName`), `entryType` (`expense` or `refund`), tax flag, or `missingReceiptOnly` (returns `attachmentCount`, `notes`, `taxCategory`, `splitType`, `source`, and `canVoid`; totals net refunds).
 - `par_get_budgets` — Inspect monthly category budgets (net of refunds) and project / tax-year totals.
 - `par_get_tax_summary` — Inspect tax-year deductible totals, linked vs. missing receipt counts & items (plus category & member-share CPA rollups on Plus-covered groups).
@@ -67,7 +67,7 @@ All 22 tools publish MCP `2025-06-18` `annotations` (`title`, `readOnlyHint`, `d
 - `par_post_recurring_bill` — Log the current cycle of a due fixed or variable recurring bill as a linked ledger expense and automatically advance `nextDueDate`.
 - `par_import_expenses_batch` — Bulk-import up to 50 expenses or refunds (`entryType: "expense" | "refund"`, with optional per-item `groupName` routing) in one call (ideal for Splitwise CSV or credit card statement migration).
 - `par_create_quick_split` — Launch a live shareable `usepar.app/r/<token>` Quick Split check from itemized dishes, tax, tip, and optional diners (uses public payment rails only; Zelle & Apple Cash stay private).
-- `par_initiate_settlement` — Create a `pending` 2-step settlement draft across Venmo, Cash App, PayPal, Zelle, Apple Cash, Wise, or Bank/ACH (recipient must still confirm received in Par).
+- `par_initiate_settlement` — Create a `pending` 2-step settlement draft across Venmo, Cash App, PayPal, Zelle, Apple Cash, Wise, or Bank/ACH (updates live balance as Pending confirmation while awaiting recipient confirmation in Par).
 
 ## Recommended Onboarding Playbook
 
