@@ -39,7 +39,7 @@ description: Manage shared expenses, receipt filing, Quick Splits, Pay Cards, mo
 }
 ```
 
-## Available MCP Tools (`POST https://usepar.app/mcp`, 22 tools — v1.4.1)
+## Available MCP Tools (`POST https://usepar.app/mcp`, 22 tools — v1.4.2)
 
 All 22 tools publish MCP `2025-06-18` `annotations` (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
@@ -47,7 +47,7 @@ All 22 tools publish MCP `2025-06-18` `annotations` (`title`, `readOnlyHint`, `d
 - `par_list_groups` — List all Par groups this account belongs to (IDs, names, currencies, plans, saved split presets, and default group).
 - `par_get_balance` — Check live net balances, remaining minimum-transfer settlement list (after pending payments), confirmed-only transfers, pending 2-step settlements awaiting confirmation, members, and saved split presets for the active group.
 - `par_search_expenses` — Filter expenses and refunds by keyword, date range (`dateFrom`, `dateTo`), category, folder (`bucketName`), `entryType` (`expense` or `refund`), tax flag, or `missingReceiptOnly` (returns `attachmentCount`, `notes`, `taxCategory`, `splitType`, `source`, and `canVoid`; totals net refunds).
-- `par_get_budgets` — Inspect monthly category budgets (net of refunds) and project / tax-year totals.
+- `par_get_budgets` — Inspect monthly category budgets (net of refunds; hides `$0` archived seasonal categories unless `includeArchived: true`) and project / tax-year totals.
 - `par_get_tax_summary` — Inspect tax-year deductible totals, linked vs. missing receipt counts & items (plus category & member-share CPA rollups on Plus-covered groups).
 - `par_search_receipts` — Full-text search across the group's Receipts & Invoices Vault (filename, merchant, notes, OCR text, tax year) returning metadata and linked expenses.
 - `par_list_recurring_bills` — List active (or paused via `includeInactive: true`) recurring bills, amounts, due dates, frequencies, auto-post settings, payers, splits, and categories.
@@ -60,7 +60,7 @@ All 22 tools publish MCP `2025-06-18` `annotations` (`title`, `readOnlyHint`, `d
 - `par_void_expense` — Soft-delete (undo) a mistaken expense or refund logged by **this exact agent token** only (1-click restorable in Par; never affects manual UI entries or other members' entries).
 - `par_attach_receipt` — Upload a JPG/PNG/WebP/HEIC/PDF receipt (`contentBase64` <= 5 MB + `filename` + `contentType`) or link an existing Vault `attachmentId` onto an `expenseId` so `par_get_tax_summary` clears missing-receipt flags.
 - `par_add_member` — Add a spouse, roommate, or trip friend by name/email/Venmo handle—or send a targeted 1-tap invite by exact Par `@handle`—and return their invite link.
-- `par_upsert_category` — Create a category or set monthly budget caps and custom split percentages (e.g. `{"Alex": 60, "Sam": 40}`).
+- `par_upsert_category` — Create a category, set monthly budget caps and custom split percentages (e.g. `{"Alex": 60, "Sam": 40}`), or archive/restore seasonal categories via `archived: true/false`.
 - `par_create_bucket` — Create a Trip, Project, Tax Year, or General folder (`trip`, `project`, `tax`, `general`) with target budget and currency.
 - `par_add_recurring_bill` — Schedule monthly, biweekly, quarterly, or annual bills (fixed auto-post or variable prompt, optional `bucketName`, `remindDaysBefore`, and custom splits; call `par_list_recurring_bills` first to avoid duplicates).
 - `par_update_recurring_bill` — Update an existing recurring bill's amount, due date, cadence, variable flag, auto-post setting, payer, category, folder, split, or pause/resume via `active: false/true`.
